@@ -1,6 +1,6 @@
 import { useState } from "react";
 import styled from "styled-components";
-import { useTimer } from "../context/TimerContext";
+import { normalizeTimerDuration, useTimer } from "../context/TimerContext";
 import { theme } from "../style/theme";
 
 const TimerBox = styled.div`
@@ -67,6 +67,13 @@ const Controls = styled.div`
   justify-content: center;
 `;
 
+const DurationInputs = styled.div`
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+`;
+
 function formatTime(totalSeconds: number) {
   const minutes = Math.floor(totalSeconds / 60);
   const seconds = totalSeconds % 60;
@@ -76,56 +83,79 @@ function formatTime(totalSeconds: number) {
 export function Timer() {
   const {
     minutes,
+    seconds,
     secondsLeft,
     isRunning,
-    changeMinutes,
+    changeDuration,
     resetTimer,
     toggleRunning,
   } = useTimer();
   const [minutesInput, setMinutesInput] = useState(String(minutes));
+  const [secondsInput, setSecondsInput] = useState(String(seconds));
 
-  function normalizeMinutesInput() {
-    const parsedMinutes = Number(minutesInput);
-    const safeMinutes = Number.isFinite(parsedMinutes)
-      ? Math.max(1, Math.min(180, parsedMinutes))
-      : 1;
+  function normalizeDurationInput() {
+    const duration = normalizeTimerDuration(
+      Number(minutesInput),
+      Number(secondsInput),
+    );
 
-    setMinutesInput(String(safeMinutes));
-    if (safeMinutes !== minutes) {
-      changeMinutes(safeMinutes);
+    setMinutesInput(String(duration.minutes));
+    setSecondsInput(String(duration.seconds));
+    if (duration.minutes !== minutes || duration.seconds !== seconds) {
+      changeDuration(duration.minutes, duration.seconds);
     }
 
-    return safeMinutes;
+    return duration;
   }
 
   function handleToggleRunning() {
     if (!isRunning) {
-      normalizeMinutesInput();
+      normalizeDurationInput();
     }
     toggleRunning();
   }
 
   function handleReset() {
-    const normalizedMinutes = normalizeMinutesInput();
-    if (normalizedMinutes === minutes) {
+    const duration = normalizeDurationInput();
+    if (duration.minutes === minutes && duration.seconds === seconds) {
       resetTimer();
     }
   }
 
+  function handleDurationBlur() {
+    normalizeDurationInput();
+  }
+
   return (
     <TimerBox>
-      <label>
-        Durata (minuti):{" "}
-        <input
-          type="number"
-          min={1}
-          max={180}
-          value={minutesInput}
-          disabled={isRunning}
-          onChange={(e) => setMinutesInput(e.target.value)}
-          onBlur={normalizeMinutesInput}
-        />
-      </label>
+      <DurationInputs>
+        <label>
+          Durata (minuti):{" "}
+          <input
+            type="number"
+            min={0}
+            max={180}
+            step={1}
+            value={minutesInput}
+            disabled={isRunning}
+            onChange={(e) => setMinutesInput(e.target.value)}
+            onBlur={handleDurationBlur}
+          />
+        </label>
+        <label>
+          Secondi:{" "}
+          <input
+            type="number"
+            min={0}
+            max={59}
+            step={1}
+            value={secondsInput}
+            disabled={isRunning}
+            onChange={(e) => setSecondsInput(e.target.value)}
+            onBlur={handleDurationBlur}
+          />
+        </label>
+      </DurationInputs>
 
       <Display>{formatTime(secondsLeft)}</Display>
 

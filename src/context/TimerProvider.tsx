@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import campanaTimerMp3 from "../assets/Freesound/campanaTimer.mp3";
 import { useAudioSettings } from "./AudioSettingsContext";
-import { TimerContext } from "./TimerContext";
+import { normalizeTimerDuration, TimerContext } from "./TimerContext";
 
 const COMPLETION_SOUND_MAX_DURATION_MS = 7000;
 const COMPLETION_SOUND_FADE_DURATION_MS = 1500;
@@ -14,6 +14,7 @@ interface TimerProviderProps {
 export function TimerProvider({ children }: TimerProviderProps) {
   const { masterVolume } = useAudioSettings();
   const [minutes, setMinutes] = useState(10);
+  const [seconds, setSeconds] = useState(0);
   const [secondsLeft, setSecondsLeft] = useState(10 * 60);
   const [isRunning, setIsRunning] = useState(false);
   const secondsLeftRef = useRef(secondsLeft);
@@ -117,21 +118,25 @@ export function TimerProvider({ children }: TimerProviderProps) {
     return () => clearInterval(interval);
   }, [completeTimer, isRunning]);
 
-  const changeMinutes = useCallback((value: number) => {
-    const safeMinutes = Math.max(1, Math.min(180, value || 1));
-    endTimeRef.current = null;
-    setIsRunning(false);
-    setMinutes(safeMinutes);
-    secondsLeftRef.current = safeMinutes * 60;
-    setSecondsLeft(secondsLeftRef.current);
-  }, []);
+  const changeDuration = useCallback(
+    (minuteValue: number, secondValue: number) => {
+      const duration = normalizeTimerDuration(minuteValue, secondValue);
+      endTimeRef.current = null;
+      setIsRunning(false);
+      setMinutes(duration.minutes);
+      setSeconds(duration.seconds);
+      secondsLeftRef.current = duration.minutes * 60 + duration.seconds;
+      setSecondsLeft(secondsLeftRef.current);
+    },
+    [],
+  );
 
   const resetTimer = useCallback(() => {
     endTimeRef.current = null;
     setIsRunning(false);
-    secondsLeftRef.current = minutes * 60;
+    secondsLeftRef.current = minutes * 60 + seconds;
     setSecondsLeft(secondsLeftRef.current);
-  }, [minutes]);
+  }, [minutes, seconds]);
 
   const toggleRunning = useCallback(() => {
     if (isRunning) {
@@ -152,18 +157,26 @@ export function TimerProvider({ children }: TimerProviderProps) {
       return;
     }
 
-    if (secondsLeftRef.current === 0) return;
-    endTimeRef.current = Date.now() + secondsLeftRef.current * 1000;
+    const remainingSeconds =
+      secondsLeftRef.current === 0
+        ? minutes * 60 + seconds
+        : secondsLeftRef.current;
+    if (remainingSeconds === 0) return;
+
+    secondsLeftRef.current = remainingSeconds;
+    setSecondsLeft(remainingSeconds);
+    endTimeRef.current = Date.now() + remainingSeconds * 1000;
     setIsRunning(true);
-  }, [completeTimer, isRunning]);
+  }, [completeTimer, isRunning, minutes, seconds]);
 
   return (
     <TimerContext.Provider
       value={{
         minutes,
+        seconds,
         secondsLeft,
         isRunning,
-        changeMinutes,
+        changeDuration,
         resetTimer,
         toggleRunning,
       }}
