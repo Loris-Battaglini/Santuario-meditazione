@@ -155,30 +155,13 @@ const SOUNDS = [
   },
 ];
 
-const DEFAULT_VOLUME = 0.7;
-const INITIAL_VOLUMES: Record<string, number> = {
-  grilli: 0,
-  pioggiaCitta: 0,
-  bell: 0,
-  wave: 0,
-  fire: 0,
-  forest: 0,
-  quarzo: 0,
-  birds: 0,
-  thunder: 0,
-};
-
 export function SoundMixer() {
   const { masterVolume, isMuted } = useAudioSettings();
   const audioElementsRef = useRef<{ [key: string]: HTMLAudioElement }>({});
   const masterAudioSettingsRef = useRef({ masterVolume, isMuted });
 
   const [volumes, setVolumes] = useState<Record<string, number>>(() =>
-    SOUNDS.reduce<Record<string, number>>((initialVolumes, sound) => {
-      initialVolumes[sound.id] =
-        INITIAL_VOLUMES[sound.id] ?? DEFAULT_VOLUME;
-      return initialVolumes;
-    }, {}),
+    Object.fromEntries(SOUNDS.map((sound) => [sound.id, 0] as const)),
   );
   const [audioError, setAudioError] = useState<string | null>(null);
   const volumesRef = useRef(volumes);
