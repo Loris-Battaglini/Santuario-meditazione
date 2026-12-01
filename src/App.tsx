@@ -1,4 +1,3 @@
-import { useEffect } from 'react';
 import { GlobalStyle } from './style/GlobalStyle';
 import { Navbar } from './components/navbar';
 import { Contact } from './pages/Contact';
@@ -11,7 +10,7 @@ import {
   Route,
   useLocation,
 } from 'react-router-dom';
-import { AudioSettingsProvider, useAudioSettings } from './context/AudioSettingsContext';
+import { AudioSettingsProvider } from './context/AudioSettingsContext';
 
 const PageContainer = styled.div`
   width: 100%;
@@ -27,15 +26,6 @@ const PersistentHome = styled.div<{ $isHome: boolean }>`
 
 function AppContent() {
   const { pathname } = useLocation();
-  const { masterVolume, isMuted } = useAudioSettings();
-
-  useEffect(() => {
-    const settings = { masterVolume, isMuted };
-    window.__masterAudioSettings = settings;
-    window.dispatchEvent(
-      new CustomEvent('master-audio-change', { detail: settings }),
-    );
-  }, [masterVolume, isMuted]);
 
   return (
     <>

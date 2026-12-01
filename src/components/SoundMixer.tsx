@@ -7,6 +7,7 @@ import { LuTreePine } from "react-icons/lu";
 import { GiStoneBlock } from "react-icons/gi";
 import { PiBirdLight } from "react-icons/pi";
 import { FaRegMoon } from "react-icons/fa";
+import { useAudioSettings } from "../context/AudioSettingsContext";
 // suoni freesound
 import fuocoMp3 from "../assets/Freesound/fuoco.mp3";
 import ventoForteForestaAereoMp3 from "../assets/Freesound/ventoForteForestaAereo.mp3";
@@ -17,17 +18,6 @@ import cristalloDiQuarzoMp3 from "../assets/Freesound/cristalloDiQuarzo.mp3";
 import uccelliMp3 from "../assets/Freesound/uccelli.mp3";
 import tuoniPioggiaMp3 from "../assets/Freesound/tuoniPioggia.mp3";
 import grilliMp3 from "../assets/Freesound/grilli.mp3";
-
-interface MasterAudioSettings {
-  masterVolume: number;
-  isMuted: boolean;
-}
-
-declare global {
-  interface Window {
-    __masterAudioSettings?: MasterAudioSettings;
-  }
-}
 
 const MixerContainer = styled.div`
   display: grid;
@@ -166,10 +156,9 @@ const SOUNDS = [
 ];
 
 export function SoundMixer() {
+  const { masterVolume, isMuted } = useAudioSettings();
   const audioElementsRef = useRef<{ [key: string]: HTMLAudioElement }>({});
-  const masterAudioSettingsRef = useRef<MasterAudioSettings>(
-    window.__masterAudioSettings ?? { masterVolume: 1, isMuted: false },
-  );
+  const masterAudioSettingsRef = useRef({ masterVolume, isMuted });
 
   const [volumes, setVolumes] = useState<{ [key: string]: number }>({
     grilli: 0,
@@ -186,23 +175,13 @@ export function SoundMixer() {
   const volumesRef = useRef(volumes);
 
   useEffect(() => {
-    const handleMasterAudioChange = (event: Event) => {
-      const { detail } = event as CustomEvent<MasterAudioSettings>;
-      masterAudioSettingsRef.current = detail;
+    masterAudioSettingsRef.current = { masterVolume, isMuted };
 
-      Object.entries(audioElementsRef.current).forEach(([soundId, audio]) => {
-        const soundVolume = (volumesRef.current[soundId] ?? 0) / 100;
-        audio.volume = soundVolume * (detail.isMuted ? 0 : detail.masterVolume);
-      });
-    };
-
-    window.addEventListener("master-audio-change", handleMasterAudioChange);
-    return () =>
-      window.removeEventListener(
-        "master-audio-change",
-        handleMasterAudioChange,
-      );
-  }, []);
+    Object.entries(audioElementsRef.current).forEach(([soundId, audio]) => {
+      const soundVolume = (volumesRef.current[soundId] ?? 0) / 100;
+      audio.volume = soundVolume * (isMuted ? 0 : masterVolume);
+    });
+  }, [masterVolume, isMuted]);
 
   useEffect(() => {
     const audioElements = audioElementsRef.current;
