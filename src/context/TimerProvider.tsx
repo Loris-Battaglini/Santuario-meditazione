@@ -1,50 +1,90 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
-import ciotolaMp3 from "../assets/Freesound/ciotola.mp3";
+import campanaTimerMp3 from "../assets/Freesound/campanaTimer.mp3";
 import { useAudioSettings } from "./AudioSettingsContext";
 import { TimerContext } from "./TimerContext";
+
+const COMPLETION_SOUND_MAX_DURATION_MS = 7000;
+const COMPLETION_SOUND_FADE_DURATION_MS = 1500;
+const COMPLETION_SOUND_FADE_INTERVAL_MS = 50;
 
 interface TimerProviderProps {
   children: ReactNode;
 }
 
 export function TimerProvider({ children }: TimerProviderProps) {
-  const { masterVolume, isMuted } = useAudioSettings();
+  const { masterVolume } = useAudioSettings();
   const [minutes, setMinutes] = useState(10);
   const [secondsLeft, setSecondsLeft] = useState(10 * 60);
   const [isRunning, setIsRunning] = useState(false);
   const secondsLeftRef = useRef(secondsLeft);
   const endTimeRef = useRef<number | null>(null);
-  const audioSettingsRef = useRef({ masterVolume, isMuted });
+  const masterVolumeRef = useRef(masterVolume);
   const completionAudioRef = useRef<HTMLAudioElement | null>(null);
+  const completionSoundIntervalRef =
+    useRef<ReturnType<typeof setInterval> | null>(null);
 
   useEffect(() => {
-    audioSettingsRef.current = { masterVolume, isMuted };
-  }, [masterVolume, isMuted]);
+    masterVolumeRef.current = masterVolume;
+  }, [masterVolume]);
+
+  const stopCompletionSound = useCallback(() => {
+    if (completionSoundIntervalRef.current !== null) {
+      clearInterval(completionSoundIntervalRef.current);
+      completionSoundIntervalRef.current = null;
+    }
+
+    const audio = completionAudioRef.current;
+    if (!audio) return;
+
+    audio.pause();
+    audio.currentTime = 0;
+    audio.volume = 1;
+  }, []);
 
   useEffect(() => {
-    const audio = new Audio(ciotolaMp3);
+    const audio = new Audio(campanaTimerMp3);
     audio.preload = "auto";
     audio.loop = false;
     completionAudioRef.current = audio;
 
     return () => {
-      audio.pause();
+      stopCompletionSound();
       completionAudioRef.current = null;
     };
-  }, []);
+  }, [stopCompletionSound]);
 
   const playCompletionSound = useCallback(() => {
+    stopCompletionSound();
     const audio = completionAudioRef.current;
     if (!audio) return;
 
-    const { masterVolume: currentMasterVolume, isMuted: currentlyMuted } =
-      audioSettingsRef.current;
-    audio.volume = currentlyMuted ? 0 : currentMasterVolume;
+    const initialVolume = masterVolumeRef.current;
+    audio.volume = initialVolume;
     audio.currentTime = 0;
+
+    const startedAt = Date.now();
+    const fadeStartAt =
+      COMPLETION_SOUND_MAX_DURATION_MS -
+      COMPLETION_SOUND_FADE_DURATION_MS;
+    completionSoundIntervalRef.current = setInterval(() => {
+      const elapsed = Date.now() - startedAt;
+      if (elapsed >= COMPLETION_SOUND_MAX_DURATION_MS) {
+        stopCompletionSound();
+        return;
+      }
+
+      if (elapsed >= fadeStartAt) {
+        const fadeProgress =
+          (elapsed - fadeStartAt) / COMPLETION_SOUND_FADE_DURATION_MS;
+        audio.volume = initialVolume * (1 - fadeProgress);
+      }
+    }, COMPLETION_SOUND_FADE_INTERVAL_MS);
+
     void audio.play().catch((error: unknown) => {
+      stopCompletionSound();
       console.error("Unable to play meditation timer completion sound", error);
     });
-  }, []);
+  }, [stopCompletionSound]);
 
   const completeTimer = useCallback(() => {
     endTimeRef.current = null;

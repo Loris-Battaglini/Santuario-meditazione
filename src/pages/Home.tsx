@@ -56,6 +56,39 @@ const ContentSectionMixer = styled.section`
   }
 `;
 
+const AudioCredits = styled.details`
+  width: 100%;
+  padding: 1rem 1.25rem;
+  color: ${theme.colors.text};
+  text-align: left;
+  background-color: ${theme.colors.secondary};
+  border: 0.0625rem solid ${theme.colors.border};
+  border-radius: 0.75rem;
+
+  summary {
+    color: ${theme.colors.accent};
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  ul {
+    display: grid;
+    gap: 0.65rem;
+    margin: 1rem 0 0;
+    padding-left: 1.25rem;
+  }
+
+  a {
+    color: ${theme.colors.text};
+    text-underline-offset: 0.2em;
+  }
+
+  a:hover,
+  a:focus-visible {
+    color: ${theme.colors.accent};
+  }
+`;
+
 const ContainerGoldTree = styled.img`
   position: fixed;
   z-index: -1;
@@ -153,6 +186,111 @@ export function Home() {
       <ContentSectionMixer>
         <h2>Scegli i suoni che accompagnano la tua quiete</h2>
         <SoundMixer />
+        <AudioCredits>
+          <summary>Crediti audio</summary>
+          <ul>
+            <li>
+              <a
+                href="https://freesound.org/people/martypinso/sounds/22604/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Grilli notturni
+              </a>{" "}
+              — martypinso
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/klangfabrik/sounds/194209/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Pioggia
+              </a>{" "}
+              — klangfabrik
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/Monkay/sounds/48325/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Ciotola Tibetana
+              </a>{" "}
+              — Monkay
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/zavoronok/sounds/670691/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Onde del mare
+              </a>{" "}
+              — zavoronok
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/inchadney/sounds/83986/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Crepitio del fuoco
+              </a>{" "}
+              — inchadney
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/inchadney/sounds/105272/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Vento tra gli alberi
+              </a>{" "}
+              — inchadney
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/juskiddink/sounds/129219/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Cristallo di Quarzo
+              </a>{" "}
+              — juskiddink
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/inchadney/sounds/56611/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Canto degli uccelli
+              </a>{" "}
+              — inchadney
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/OroborosNZ/sounds/141251/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Temporale
+              </a>{" "}
+              — OroborosNZ
+            </li>
+            <li>
+              <a
+                href="https://freesound.org/people/truthiswithin/sounds/193022/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                Campana di fine timer
+              </a>{" "}
+              — truthiswithin
+            </li>
+          </ul>
+        </AudioCredits>
       </ContentSectionMixer>
       <ContainerGoldTree src={GoldTree} />
       <ContainerGoldTreeLeft src={GoldTree} />
