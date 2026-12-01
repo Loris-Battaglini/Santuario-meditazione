@@ -190,104 +190,176 @@ export function Home() {
           <summary>Crediti audio</summary>
           <ul>
             <li>
+              <strong>Grilli notturni</strong> — titolo originale:{" "}
+              <cite>DMP010037 CRICKETS TEXAS .wav</cite>; autore:{" "}
               <a
                 href="https://freesound.org/people/martypinso/sounds/22604/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Grilli notturni
-              </a>{" "}
-              — martypinso
+                martypinso su Freesound
+              </a>
+              ; licenza non verificata (metadato non mostrato nella pagina
+              consultata).
             </li>
             <li>
+              <strong>Pioggia</strong> — titolo originale: <cite>rainstorm.aiff</cite>;
+              autore:{" "}
               <a
                 href="https://freesound.org/people/klangfabrik/sounds/194209/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Pioggia
+                klangfabrik su Freesound
               </a>{" "}
-              — klangfabrik
+              ; licenza:{" "}
+              <a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC0
+              </a>
             </li>
             <li>
+              <strong>Ciotola Tibetana</strong> — titolo originale:{" "}
+              <cite>SingingBowl.wav</cite>; autore:{" "}
               <a
                 href="https://freesound.org/people/Monkay/sounds/48325/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Ciotola Tibetana
-              </a>{" "}
-              — Monkay
+                Monkay su Freesound
+              </a>
+              ; licenza:{" "}
+              <a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC0
+              </a>
             </li>
             <li>
+              <strong>Onde del mare</strong> — titolo originale:{" "}
+              <cite>Baltic sea Tallinn 21.01 2.wav</cite>; autore:{" "}
               <a
                 href="https://freesound.org/people/zavoronok/sounds/670691/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Onde del mare
-              </a>{" "}
-              — zavoronok
+                zavoronok su Freesound
+              </a>
+              ; licenza:{" "}
+              <a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC0
+              </a>
             </li>
             <li>
+              <strong>Crepitio del fuoco</strong> — titolo originale:{" "}
+              <cite>Fireplace.wav</cite>; autore:{" "}
               <a
                 href="https://freesound.org/people/inchadney/sounds/83986/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Crepitio del fuoco
-              </a>{" "}
-              — inchadney
+                inchadney su Freesound
+              </a>
+              ; licenza:{" "}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC BY 4.0
+              </a>
             </li>
             <li>
+              <strong>Vento tra gli alberi</strong> — titolo originale:{" "}
+              <cite>strong wind in the forest.WAV</cite>; autore:{" "}
               <a
                 href="https://freesound.org/people/inchadney/sounds/105272/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Vento tra gli alberi
-              </a>{" "}
-              — inchadney
+                inchadney su Freesound
+              </a>
+              ; licenza non verificata (metadato non mostrato nella pagina
+              consultata).
             </li>
             <li>
+              <strong>Cristallo di Quarzo</strong> — titolo originale:{" "}
+              <cite>Quartz crystal singing bowl.wav</cite>; autore:{" "}
               <a
                 href="https://freesound.org/people/juskiddink/sounds/129219/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Cristallo di Quarzo
-              </a>{" "}
-              — juskiddink
+                juskiddink su Freesound
+              </a>
+              ; licenza:{" "}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC BY 4.0
+              </a>
             </li>
             <li>
+              <strong>Canto degli uccelli</strong> — titolo originale:{" "}
+              <cite>Morning in the country.WAV</cite>; autore:{" "}
               <a
                 href="https://freesound.org/people/inchadney/sounds/56611/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Canto degli uccelli
-              </a>{" "}
-              — inchadney
+                inchadney su Freesound
+              </a>
+              ; licenza:{" "}
+              <a
+                href="https://creativecommons.org/licenses/by/4.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC BY 4.0
+              </a>
             </li>
             <li>
+              <strong>Temporale</strong> — titolo originale: <cite>Thunder storm</cite>;
+              autore:{" "}
               <a
                 href="https://freesound.org/people/OroborosNZ/sounds/141251/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Temporale
-              </a>{" "}
-              — OroborosNZ
+                OroborosNZ su Freesound
+              </a>
+              ; licenza non verificata (metadato non mostrato nella pagina
+              consultata).
             </li>
             <li>
+              <strong>Campana di fine timer</strong> — titolo originale:{" "}
+              <cite>Tibetan Singing Bowl (Struck)</cite>; autore:{" "}
               <a
                 href="https://freesound.org/people/truthiswithin/sounds/193022/"
                 target="_blank"
                 rel="noopener noreferrer"
               >
-                Campana di fine timer
-              </a>{" "}
-              — truthiswithin
+                Truthiswithin su Freesound
+              </a>
+              ; licenza:{" "}
+              <a
+                href="https://creativecommons.org/publicdomain/zero/1.0/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                CC0
+              </a>
             </li>
           </ul>
         </AudioCredits>
