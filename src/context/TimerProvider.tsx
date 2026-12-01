@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
 import campanaTimerMp3 from "../assets/Freesound/campanaTimer.mp3";
-import { useAudioSettings } from "./AudioSettingsContext";
+import { useAudioSettings } from "./useAudioSettings";
 import { normalizeTimerDuration, TimerContext } from "./TimerContext";
 
 const COMPLETION_SOUND_MAX_DURATION_MS = 7000;

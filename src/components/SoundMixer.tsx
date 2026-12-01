@@ -7,7 +7,7 @@ import { LuTreePine } from "react-icons/lu";
 import { GiStoneBlock } from "react-icons/gi";
 import { PiBirdLight } from "react-icons/pi";
 import { FaRegMoon } from "react-icons/fa";
-import { useAudioSettings } from "../context/AudioSettingsContext";
+import { useAudioSettings } from "../context/useAudioSettings";
 // suoni freesound
 import fuocoMp3 from "../assets/Freesound/fuoco.mp3";
 import ventoForteForestaAereoMp3 from "../assets/Freesound/ventoForteForestaAereo.mp3";

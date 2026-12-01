@@ -3,7 +3,7 @@ import { styled } from "styled-components";
 import { theme } from "../style/theme";
 import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
 import { MdTempleBuddhist } from "react-icons/md";
-import { useAudioSettings } from "../context/AudioSettingsContext";
+import { useAudioSettings } from "../context/useAudioSettings";
 
 // prendo nav con lettera maiuscola iniziale grazie a styled-components, così posso usare Nav come componente React e non come tag HTML.
 const Nav = styled.nav`

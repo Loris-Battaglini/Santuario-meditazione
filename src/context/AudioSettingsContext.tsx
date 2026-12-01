@@ -1,13 +1,5 @@
-import { createContext, useContext, useState, type ReactNode } from 'react';
-
-export interface AudioSettingsContextValue {
-  masterVolume: number;
-  isMuted: boolean;
-  setMasterVolume: (value: number) => void;
-  toggleMute: () => void;
-}
-
-export const AudioSettingsContext = createContext<AudioSettingsContextValue | null>(null);
+import { useState, type ReactNode } from 'react';
+import { AudioSettingsContext } from './useAudioSettings';
 
 interface AudioSettingsProviderProps {
   children: ReactNode;
@@ -35,12 +27,4 @@ export function AudioSettingsProvider({ children }: AudioSettingsProviderProps) 
       {children}
     </AudioSettingsContext.Provider>
   );
-}
-
-export function useAudioSettings(): AudioSettingsContextValue {
-  const context = useContext(AudioSettingsContext);
-  if (context === null) {
-    throw new Error('useAudioSettings must be used within an AudioSettingsProvider');
-  }
-  return context;
 }
