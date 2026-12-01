@@ -1,3 +1,4 @@
+import { useState } from "react";
 import styled from "styled-components";
 import { useTimer } from "../context/TimerContext";
 import { theme } from "../style/theme";
@@ -81,6 +82,35 @@ export function Timer() {
     resetTimer,
     toggleRunning,
   } = useTimer();
+  const [minutesInput, setMinutesInput] = useState(String(minutes));
+
+  function normalizeMinutesInput() {
+    const parsedMinutes = Number(minutesInput);
+    const safeMinutes = Number.isFinite(parsedMinutes)
+      ? Math.max(1, Math.min(180, parsedMinutes))
+      : 1;
+
+    setMinutesInput(String(safeMinutes));
+    if (safeMinutes !== minutes) {
+      changeMinutes(safeMinutes);
+    }
+
+    return safeMinutes;
+  }
+
+  function handleToggleRunning() {
+    if (!isRunning) {
+      normalizeMinutesInput();
+    }
+    toggleRunning();
+  }
+
+  function handleReset() {
+    const normalizedMinutes = normalizeMinutesInput();
+    if (normalizedMinutes === minutes) {
+      resetTimer();
+    }
+  }
 
   return (
     <TimerBox>
@@ -90,19 +120,20 @@ export function Timer() {
           type="number"
           min={1}
           max={180}
-          value={minutes}
+          value={minutesInput}
           disabled={isRunning}
-          onChange={(e) => changeMinutes(Number(e.target.value))}
+          onChange={(e) => setMinutesInput(e.target.value)}
+          onBlur={normalizeMinutesInput}
         />
       </label>
 
       <Display>{formatTime(secondsLeft)}</Display>
 
       <Controls>
-        <button type="button" onClick={toggleRunning}>
+        <button type="button" onClick={handleToggleRunning}>
           {isRunning ? "Pausa" : "Avvia"}
         </button>
-        <button type="button" onClick={resetTimer}>
+        <button type="button" onClick={handleReset}>
           Azzera
         </button>
       </Controls>
