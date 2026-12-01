@@ -3,6 +3,7 @@ import { styled } from "styled-components";
 import { theme } from "../style/theme";
 import { FaVolumeMute, FaVolumeUp } from "react-icons/fa";
 import { MdTempleBuddhist } from "react-icons/md";
+import { useAudioSettings } from "../context/AudioSettingsContext";
 
 // prendo nav con lettera maiuscola iniziale grazie a styled-components, così posso usare Nav come componente React e non come tag HTML.
 const Nav = styled.nav`
@@ -129,19 +130,10 @@ const BrandIcon = styled.div`
   }
 `;
 
-interface NavbarProps {
-  masterVolume: number;
-  isMuted: boolean;
-  onChangeVolume: (value: number) => void;
-  onToggleMute: () => void;
-}
+export function Navbar() {
+  const { masterVolume, isMuted, setMasterVolume, toggleMute } =
+    useAudioSettings();
 
-export function Navbar({
-  masterVolume,
-  isMuted,
-  onChangeVolume,
-  onToggleMute,
-}: NavbarProps) {
   return (
     <Header>
       <HeaderTop>
@@ -151,7 +143,7 @@ export function Navbar({
         <VolumeBox>
           <button
             type="button"
-            onClick={onToggleMute}
+            onClick={toggleMute}
             aria-label={isMuted ? "Riattiva audio" : "Silenzia tutto"}
           >
             {isMuted ? <FaVolumeMute /> : <FaVolumeUp />}
@@ -163,7 +155,7 @@ export function Navbar({
             step={0.01}
             aria-label="Volume generale"
             value={isMuted ? 0 : masterVolume}
-            onChange={(e) => onChangeVolume(Number(e.target.value))}
+            onChange={(e) => setMasterVolume(Number(e.target.value))}
           />
         </VolumeBox>
       </HeaderTop>

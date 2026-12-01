@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect } from 'react';
 import { GlobalStyle } from './style/GlobalStyle';
 import { Navbar } from './components/navbar';
 import { Contact } from './pages/Contact';
@@ -11,6 +11,7 @@ import {
   Route,
   useLocation,
 } from 'react-router-dom';
+import { AudioSettingsProvider, useAudioSettings } from './context/AudioSettingsContext';
 
 const PageContainer = styled.div`
   width: 100%;
@@ -24,29 +25,21 @@ const PersistentHome = styled.div<{ $isHome: boolean }>`
   display: ${({ $isHome }) => ($isHome ? 'contents' : 'none')};
 `;
 
-interface AppContentProps {
-  masterVolume: number;
-  isMuted: boolean;
-  onChangeVolume: (value: number) => void;
-  onToggleMute: () => void;
-}
-
-function AppContent({
-  masterVolume,
-  isMuted,
-  onChangeVolume,
-  onToggleMute,
-}: AppContentProps) {
+function AppContent() {
   const { pathname } = useLocation();
+  const { masterVolume, isMuted } = useAudioSettings();
+
+  useEffect(() => {
+    const settings = { masterVolume, isMuted };
+    window.__masterAudioSettings = settings;
+    window.dispatchEvent(
+      new CustomEvent('master-audio-change', { detail: settings }),
+    );
+  }, [masterVolume, isMuted]);
 
   return (
     <>
-      <Navbar
-        masterVolume={masterVolume}
-        isMuted={isMuted}
-        onChangeVolume={onChangeVolume}
-        onToggleMute={onToggleMute}
-      />
+      <Navbar />
       <PageContainer>
         <PersistentHome $isHome={pathname === '/'}>
           <Home />
@@ -61,32 +54,13 @@ function AppContent({
 }
 
 function App() {
-  const [masterVolume, setMasterVolume] = useState(1);
-  const [isMuted, setIsMuted] = useState(false);
-
-  useEffect(() => {
-    const settings = { masterVolume, isMuted };
-    window.__masterAudioSettings = settings;
-    window.dispatchEvent(
-      new CustomEvent('master-audio-change', { detail: settings }),
-    );
-  }, [masterVolume, isMuted]);
-
   return (
-    <>
+    <AudioSettingsProvider>
       <GlobalStyle />
       <Router basename={import.meta.env.BASE_URL}>
-        <AppContent
-          masterVolume={masterVolume}
-          isMuted={isMuted}
-          onChangeVolume={(value) => {
-            setMasterVolume(value);
-            if (value > 0 && isMuted) setIsMuted(false);
-          }}
-          onToggleMute={() => setIsMuted((muted) => !muted)}
-        />
+        <AppContent />
       </Router>
-    </>
+    </AudioSettingsProvider>
   );
 }
 export default App;
