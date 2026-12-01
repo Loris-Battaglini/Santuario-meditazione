@@ -11,6 +11,7 @@ import {
   useLocation,
 } from 'react-router-dom';
 import { AudioSettingsProvider } from './context/AudioSettingsContext';
+import { TimerProvider } from './context/TimerProvider';
 
 const PageContainer = styled.div`
   width: 100%;
@@ -46,10 +47,12 @@ function AppContent() {
 function App() {
   return (
     <AudioSettingsProvider>
-      <GlobalStyle />
-      <Router basename={import.meta.env.BASE_URL}>
-        <AppContent />
-      </Router>
+      <TimerProvider>
+        <GlobalStyle />
+        <Router basename={import.meta.env.BASE_URL}>
+          <AppContent />
+        </Router>
+      </TimerProvider>
     </AudioSettingsProvider>
   );
 }
