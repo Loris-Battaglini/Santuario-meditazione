@@ -77,15 +77,25 @@ export function Timer() {
   const [secondsLeft, setSecondsLeft] = useState(10 * 60);
   const [isRunning, setIsRunning] = useState(false);
   const secondsLeftRef = useRef(secondsLeft);
+  const endTimeRef = useRef<number | null>(null);
 
   useEffect(() => {
     if (!isRunning) return;
 
     const interval = setInterval(() => {
-      const nextSecondsLeft = Math.max(0, secondsLeftRef.current - 1);
+      const endTime = endTimeRef.current;
+      if (endTime === null) return;
+
+      const nextSecondsLeft = Math.max(
+        0,
+        Math.ceil((endTime - Date.now()) / 1000),
+      );
       secondsLeftRef.current = nextSecondsLeft;
       setSecondsLeft(nextSecondsLeft);
-      if (nextSecondsLeft === 0) setIsRunning(false);
+      if (nextSecondsLeft === 0) {
+        endTimeRef.current = null;
+        setIsRunning(false);
+      }
     }, 1000);
 
     return () => clearInterval(interval);
@@ -93,6 +103,7 @@ export function Timer() {
 
   function handleMinutesChange(value: number) {
     const safeMinutes = Math.max(1, Math.min(180, value || 1));
+    endTimeRef.current = null;
     setIsRunning(false);
     setMinutes(safeMinutes);
     secondsLeftRef.current = safeMinutes * 60;
@@ -100,9 +111,29 @@ export function Timer() {
   }
 
   function handleReset() {
+    endTimeRef.current = null;
     setIsRunning(false);
     secondsLeftRef.current = minutes * 60;
     setSecondsLeft(secondsLeftRef.current);
+  }
+
+  function handleToggleRunning() {
+    if (isRunning) {
+      const endTime = endTimeRef.current;
+      const remainingSeconds =
+        endTime === null
+          ? secondsLeftRef.current
+          : Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      endTimeRef.current = null;
+      secondsLeftRef.current = remainingSeconds;
+      setSecondsLeft(remainingSeconds);
+      setIsRunning(false);
+      return;
+    }
+
+    if (secondsLeftRef.current === 0) return;
+    endTimeRef.current = Date.now() + secondsLeftRef.current * 1000;
+    setIsRunning(true);
   }
 
   return (
@@ -122,7 +153,7 @@ export function Timer() {
       <Display>{formatTime(secondsLeft)}</Display>
 
       <Controls>
-        <button type="button" onClick={() => setIsRunning((prev) => !prev)}>
+        <button type="button" onClick={handleToggleRunning}>
           {isRunning ? "Pausa" : "Avvia"}
         </button>
         <button type="button" onClick={handleReset}>
